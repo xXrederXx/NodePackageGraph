@@ -5,14 +5,13 @@ namespace NodePackageGraph.Util;
 
 public static class PackageLockUtil
 {
-    public static void ReadLockFile(string path)
+    public static IEnumerable<Package> ReadLockFile(string path)
     {
         using FileStream stream = File.OpenRead(path);
         var decoded = JsonSerializer.Deserialize<JsonElement>(stream);
-        var packages = decoded
+        return decoded
             .GetProperty("packages")
             .EnumerateObject()
             .Select(x => Package.FromJsonProperty(x));
-        System.Console.WriteLine(string.Join("\n", packages));
     }
 }

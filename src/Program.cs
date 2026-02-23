@@ -12,7 +12,8 @@ public static class Program
             .Default.ParseArguments<Args>(args)
             .WithParsed(args =>
             {
-                PackageLockUtil.ReadLockFile(args.Path);
+                var packages = PackageLockUtil.ReadLockFile(args.Path);
+                GraphUtil.RenderGraph(packages);
             });
     }
 }
